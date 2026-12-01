@@ -3,64 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.M. Ramesh Lakshitha - Personal Portfolio</title>
+  <title>R.M. RAMESH LAKSHITHA - Personal Portfolio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       line-height: 1.6;
-      background: radial-gradient(circle at top left, #1e293b, #0f172a 60%);
+      background: radial-gradient(circle at top left, #1e293b, #0f172a 65%);
       color: #e2e8f0;
       padding: 24px;
       min-height: 100vh;
     }
 
-    /* Container entrance animation */
     .container {
       max-width: 840px;
       margin: 20px auto;
-      background: rgba(30, 41, 59, 0.85);
-      backdrop-filter: blur(10px);
+      background: #1e293b;
       padding: 40px;
       border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      animation: fadeInScale 0.8s ease-out forwards;
+      animation: fadeUp 0.7s ease forwards;
     }
 
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Profile Header Layout */
     header {
-      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 30px;
       border-bottom: 1px solid #334155;
       padding-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .profile-pic {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #0f172a;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
+    }
+
+    .header-info {
+      flex: 1;
+      min-width: 240px;
     }
 
     h1 {
-      font-size: 2.3rem;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 2.1rem;
+      color: #38bdf8;
       letter-spacing: 0.5px;
     }
 
     .tagline {
       color: #94a3b8;
-      margin-top: 8px;
-      font-size: 1.1rem;
+      margin-top: 6px;
+      font-size: 1.05rem;
       min-height: 1.6em;
     }
 
-    /* Blinking typing cursor */
     .cursor {
       display: inline-block;
-      width: 2px;
-      background-color: #38bdf8;
-      margin-left: 3px;
+      color: #38bdf8;
+      font-weight: bold;
       animation: blink 0.8s infinite;
     }
 
@@ -69,23 +89,15 @@
       51%, 100% { opacity: 0; }
     }
 
-    /* Scroll reveal classes */
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-      transition: all 0.7s ease-out;
+    section {
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease forwards;
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    section { margin-bottom: 30px; }
 
     h2 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: #f8fafc;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-left: 4px solid #38bdf8;
       padding-left: 12px;
     }
@@ -93,47 +105,46 @@
     .skills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       list-style: none;
     }
 
     .skills li {
       background: #0f172a;
       border: 1px solid #334155;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.95rem;
       color: #38bdf8;
       font-weight: 500;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      cursor: default;
     }
 
     .skills li:hover {
-      transform: translateY(-4px);
+      transform: translateY(-4px) scale(1.03);
       border-color: #38bdf8;
-      box-shadow: 0 6px 15px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
     }
 
     .card {
       background: #0f172a;
-      padding: 20px;
+      padding: 18px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 1px solid #334155;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: #38bdf8;
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.15);
     }
 
     .card h3 {
       color: #f8fafc;
-      margin-bottom: 8px;
-      font-size: 1.15rem;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
     }
 
     .card p {
@@ -141,48 +152,82 @@
       font-size: 0.95rem;
     }
 
-    .contact-links p {
-      margin-bottom: 8px;
+    /* Contact & Copy Email Button */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .copy-btn {
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .copy-btn.copied {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
     }
 
     a {
       color: #38bdf8;
       text-decoration: none;
-      transition: color 0.2s ease;
     }
 
     a:hover {
-      color: #818cf8;
       text-decoration: underline;
     }
 
     footer {
-      margin-top: 36px;
+      margin-top: 32px;
       text-align: center;
       font-size: 0.85rem;
       color: #64748b;
       border-top: 1px solid #334155;
-      padding-top: 18px;
+      padding-top: 16px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>R.M. Ramesh Lakshitha</h1>
-      <p class="tagline">
-        <span id="typed-text"></span><span class="cursor">&nbsp;</span>
-      </p>
+      <img
+        src="profile.jpg"
+        alt="R.M. Ramesh Lakshitha"
+        class="profile-pic"
+        onerror="this.src='https://ui-avatars.com/api/?name=Ramesh+Lakshitha&background=0f172a&color=38bdf8&size=200&bold=true'"
+      />
+      <div class="header-info">
+        <h1>R.M. Ramesh Lakshitha</h1>
+        <p class="tagline">
+          <span id="typed-text"></span><span class="cursor">|</span>
+        </p>
+      </div>
     </header>
 
-    <section class="reveal">
+    <section>
       <h2>About Me</h2>
       <p>
         Hello! I am R.M. Ramesh Lakshitha, an undergraduate student currently studying at the Faculty of Computing, SLIIT in Colombo. I am passionate about technology, software development, and continuously building my technical skills through hands-on learning and real-world projects.
       </p>
     </section>
 
-    <section class="reveal">
+    <section>
       <h2>Skills</h2>
       <ul class="skills">
         <li>Programming</li>
@@ -192,7 +237,7 @@
       </ul>
     </section>
 
-    <section class="reveal">
+    <section>
       <h2>Projects</h2>
       <div class="card">
         <h3>Ongoing Projects</h3>
@@ -200,9 +245,12 @@
       </div>
     </section>
 
-    <section class="reveal contact-links">
+    <section>
       <h2>Contact</h2>
-      <p>Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+      <div class="contact-row">
+        <span>Email: <a href="mailto:rameshlakshitha28@gmail.com" id="email-link">your-email@example.com</a></span>
+        <button class="copy-btn" id="copy-btn" onclick="copyEmail()">Copy Email</button>
+      </div>
       <p>GitHub: <a href="https://github.com/rameshlakshitha28-spec" target="_blank">github.com/rameshlakshitha28-spec</a></p>
     </section>
 
@@ -212,58 +260,55 @@
   </div>
 
   <script>
-    // 1. Typing Animation
+    // Typing animation
     const roles = [
       "Undergraduate Student • Faculty of Computing, SLIIT",
-      "Aspiring Software & Network Engineer",
-      "Programming & Tech Enthusiast"
+      "Programming & Computing Enthusiast",
+      "Fast & Accurate Typist"
     ];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
-    const typedTextElement = document.getElementById("typed-text");
+    const target = document.getElementById("typed-text");
 
-    function typeEffect() {
-      const currentRole = roles[roleIndex];
-      if (isDeleting) {
-        typedTextElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
+    function typeLoop() {
+      const current = roles[roleIndex];
+      if (!isDeleting) {
+        target.textContent = current.slice(0, ++charIndex);
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+        setTimeout(typeLoop, 70);
       } else {
-        typedTextElement.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
+        target.textContent = current.slice(0, --charIndex);
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(typeLoop, 350);
+          return;
+        }
+        setTimeout(typeLoop, 35);
       }
-
-      let speed = isDeleting ? 35 : 70;
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        speed = 1800; // Pause at full sentence
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        speed = 400;
-      }
-
-      setTimeout(typeEffect, speed);
     }
 
-    // 2. Scroll Reveal Animation
-    function revealSections() {
-      const reveals = document.querySelectorAll(".reveal");
-      reveals.forEach((el) => {
-        const windowHeight = window.innerHeight;
-        const elementTop = el.getBoundingClientRect().top;
-        if (elementTop < windowHeight - 40) {
-          el.classList.add("active");
-        }
+    typeLoop();
+
+    // Copy email button function
+    function copyEmail() {
+      const emailText = document.getElementById("email-link").textContent.trim();
+      const btn = document.getElementById("copy-btn");
+
+      navigator.clipboard.writeText(emailText).then(() => {
+        btn.textContent = "Copied! ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy Email";
+          btn.classList.remove("copied");
+        }, 2200);
       });
     }
-
-    window.addEventListener("scroll", revealSections);
-    window.addEventListener("load", () => {
-      typeEffect();
-      revealSections();
-    });
   </script>
 </body>
 </html>
